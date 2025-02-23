@@ -7,7 +7,7 @@ describe("Verify the Petstore API Functionalities", () => {
     let apiKey: any;
   
     before(function () {
-      cy.fixture("Files/PetstoreData/petstoreHeaders").then((testdata) => {
+      cy.fixture("PetstoreData/petstoreHeaders").then((testdata) => {
         petData = testdata;
       });
     });
@@ -16,7 +16,7 @@ describe("Verify the Petstore API Functionalities", () => {
       let allPetData = [];
   
       // Read input data from JSON file
-      cy.readFile('cypress/fixtures/Files/PetstoreData/petstore.json').then((data) => {
+      cy.readFile('cypress/fixtures/PetstoreData/petstoreDataAll.json').then((data) => {
         data.forEach((postData, index) => {
           cy.wait(30000 * index).then(() => {
             cy.request({
@@ -38,7 +38,7 @@ describe("Verify the Petstore API Functionalities", () => {
               allPetData.push(petDetails);
   
               if (allPetData.length === data.length) {
-                cy.writeFile('cypress/fixtures/Files/PetstoreData/petstoreOutput.json', allPetData);
+                cy.writeFile('cypress/fixtures/PetstoreData/petstoreOutput.json', allPetData);
               }
             });
           });
@@ -134,8 +134,8 @@ describe("Verify the Petstore API Functionalities", () => {
         body: {
           id: 54321,
           name: "Bella",
-          category: { id: 2, name: "Dog" },
-          photoUrls: ["https://example.com/dog2.jpg"],
+          category: { id: 2, name: "Cat" },
+          photoUrls: ["https://example.com/cat.jpg"],
           tags: [{ id: 2, name: "playful" }],
           status: "available"
         },
@@ -161,8 +161,8 @@ describe("Verify the Petstore API Functionalities", () => {
         body: {
           id: 67890,
           name: "Charlie",
-          category: { id: 3, name: "Dog" },
-          photoUrls: ["https://example.com/dog3.jpg"],
+          category: { id: 3, name: "Fish" },
+          photoUrls: ["https://example.com/fish.jpg"],
           tags: [{ id: 3, name: "loyal" }],
           status: "available"
         },

@@ -176,7 +176,7 @@ describe("Verify the Petstore APIs", () => {
   //validate the response of post API with empty source-id parameter
   it("Validate the response of petstore API with empty source-id parameter", () => {
 
-    cy.parseCsv("cypress/fixtures/Files/PetstoreData/petstoreSample.csv").then((jsonData) => {
+    cy.parseCsv("cypress/fixtures/PetstoreData/petstoreSample.csv").then((jsonData) => {
 
       function unicodeToChar(text) {
         return text.replace(/\\u[\dA-F]{4}/gi, function (match) {
@@ -233,7 +233,7 @@ describe("Verify the Petstore APIs", () => {
   //validate the response of post API with empty column_C id parameter
   it("Validate the response of petstore API with with column_C id parameter", () => {
 
-    cy.parseCsv("cypress/fixtures/Files/PetstoreData/petstoreSample.csv").then((jsonData) => {
+    cy.parseCsv("cypress/fixtures/PetstoreData/petstoreSample.csv").then((jsonData) => {
 
       function unicodeToChar(text) {
         return text.replace(/\\u[\dA-F]{4}/gi, function (match) {
@@ -290,7 +290,7 @@ describe("Verify the Petstore APIs", () => {
   //validate the response of post API with Incorrect code parameter
   it.skip("Validate the response of petstore API with incorrect code parameter", () => {
 
-    cy.parseCsv("cypress/fixtures/Files/PetstoreData/petstoreSample.csv").then((jsonData) => {
+    cy.parseCsv("cypress/fixtures/PetstoreData/petstoreSample.csv").then((jsonData) => {
 
       function unicodeToChar(text) {
         return text.replace(/\\u[\dA-F]{4}/gi, function (match) {
@@ -346,7 +346,7 @@ describe("Verify the Petstore APIs", () => {
   //validate the response of post API with empty code parameter
   it.skip("Validate the response of petstore API with empty code parameter", () => {
 
-    cy.parseCsv("cypress/fixtures/Files/PetstoreData/petstoreSample.csv").then((jsonData) => {
+    cy.parseCsv("cypress/fixtures/PetstoreData/petstoreSample.csv").then((jsonData) => {
 
       function unicodeToChar(text) {
         return text.replace(/\\u[\dA-F]{4}/gi, function (match) {

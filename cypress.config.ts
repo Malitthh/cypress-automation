@@ -39,10 +39,10 @@ module.exports = defineConfig({
     specPattern: "cypress/e2e/**/*.{ts,tsx}",
     env: {
       saucedemoURL:"https://www.saucedemo.com/",
-      hrmURL: "https://opensource-demo.orangehrmlive.com/",
+      hrmdemoURL: "https://opensource-demo.orangehrmlive.com/",
       opencartURL: "https://demo.opencart.com/",
-      petstorePOST: "https://petstore.swagger.io/POST",
-      petstoreGET: "https://petstore.swagger.io/GET"
+      petstorePOST: "https://petstore.swagger.io/v2/pet",
+      petstoreGET: "https://petstore.swagger.io/v2/pet/"
     },
     retries: {
       runMode: 1,

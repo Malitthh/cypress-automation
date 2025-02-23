@@ -5,7 +5,7 @@ describe("Login and Add Items to Cart", () => {
     let Data;
 
     beforeEach(function () {
-        cy.fixture("swaglabsTestData").then((user) => {
+        cy.fixture("SwaglabsData/swaglabsTestData").then((user) => {
             Data = user;
             let username = Data.Username;
             let password = Data.Password;

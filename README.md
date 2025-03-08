@@ -55,6 +55,30 @@ Usefull Commands,
 2. `npx cypress run --browser chrome--browser-version 94` - run a specific test with UI with specific browser
 3. `npx cypress run --headed--browser chrome--spec "cypress\e2e\UI\TestUI"` - run a test suite
 
+### Practice Website Links
+
+1) https://lnkd.in/gWqqAN2g
+2) https://lnkd.in/gtNTe9wE
+3) https://lnkd.in/grRycba3
+4) https://lnkd.in/gGzmcuQa
+5) https://lnkd.in/dg5jRsNR
+6) https://lnkd.in/gSAF_rgk
+
+1. Practice all Automation actions: https://lnkd.in/gNZ7-QAk
+2. Single page webapp: https://lnkd.in/gaGfg46Y
+3. Banking application : https://lnkd.in/dZPRjJNw  /  https://lnkd.in/dbjRXfjQ
+4. e-commerce application : https://lnkd.in/gD5nyg6x  /  https://lnkd.in/gpumAVih
+5. Travel Domain application: https://lnkd.in/g6v7UQ8K
+6. Human Resource management: https://lnkd.in/gKFtPbRd
+
+
+### Practice API Testing and Automation
+ 
+1) https://dog.ceo/dog-api/
+2) https://randomfox.ca/
+3) https://lnkd.in/gzV6abyS
+4) https://reqres.in/
+
 ### Report Generation
 
 <!-- Insert -->

@@ -40,13 +40,14 @@ for this project,
 1. Type `npm install` on IDE terminal should be enough.
 
 Usefull Commands,
-1. Type `npm install cypress --save-dev`
+1. Type`npm install cypress --save-dev`
 2. Type`npm install cypress --save-dev cypress@12.12.0`
 3. Type`npm i --save-dev cypress-mochawesome-reporter`
 4. Type`npm install -g typescript`
 5. Type`npm audit fix --force`
 6. Type`npm audit fix --legacy-peer-deps`
 7. Type`npm install cypress-multi-reporters --save-dev`
+8. Type`npm install cypress-downloadfile`
 
 ### Running the Tests
 

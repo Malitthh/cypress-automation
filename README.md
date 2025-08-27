@@ -70,6 +70,7 @@ Usefull Commands,
 4. e-commerce application : https://lnkd.in/gD5nyg6x  /  https://lnkd.in/gpumAVih
 5. Travel Domain application: https://lnkd.in/g6v7UQ8K
 6. Human Resource management: https://lnkd.in/gKFtPbRd
+7. Automate Amazon, Flipcart, Mumzworld
 
 
 ### Practice API Testing and Automation

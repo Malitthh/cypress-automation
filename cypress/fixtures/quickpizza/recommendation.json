@@ -1,0 +1,14 @@
+{
+  "pizza": {
+    "id": 1,
+    "name": "The Stubbed Margherita",
+    "dough": { "ID": 1, "name": "Thin", "caloriesPerSlice": 100 },
+    "ingredients": [
+      { "ID": 4, "name": "Tomatoes", "caloriesPerSlice": 25, "vegetarian": true },
+      { "ID": 5, "name": "Mozzarella", "caloriesPerSlice": 75, "vegetarian": true }
+    ],
+    "tool": "Pizza cutter"
+  },
+  "calories": 200,
+  "vegetarian": true
+}

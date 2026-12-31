@@ -1,0 +1,8 @@
+{
+  "id": 0,
+  "name": "practice-pet",
+  "status": "available",
+  "category": { "id": 1, "name": "dogs" },
+  "photoUrls": ["https://example.com/dog.jpg"],
+  "tags": [{ "id": 1, "name": "friendly" }]
+}

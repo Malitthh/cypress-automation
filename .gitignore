@@ -1,0 +1,8 @@
+node_modules/
+.env
+
+# Test output
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

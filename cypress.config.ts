@@ -1,62 +1,51 @@
-import { config } from "chai";
+import { existsSync } from 'node:fs';
+import { loadEnvFile } from 'node:process';
+import { defineConfig } from 'cypress';
+import mochawesome from 'cypress-mochawesome-reporter/plugin';
 
-const { defineConfig } = require("cypress");
-// const xlsx = require('node-xlsx').default; //to read excel files
-const fs = require('fs'); // for file
+if (existsSync('.env')) loadEnvFile('.env');
 
-module.exports = defineConfig({
+// Every default is a login or address that the practice site itself publishes.
+const {
+  PIZZA_URL = 'https://quickpizza.grafana.com',
+  PIZZA_USERNAME = 'default',
+  PIZZA_PASSWORD = '12345678',
+  SAUCE_URL = 'https://www.saucedemo.com',
+  SAUCE_PASSWORD = 'secret_sauce',
+  PETSTORE_URL = 'https://petstore.swagger.io/v2',
+  PETSTORE_API_KEY = 'special-key'
+} = process.env;
+
+export default defineConfig({
+  e2e: {
+    baseUrl: PIZZA_URL,
+    specPattern: 'cypress/e2e/**/*.cy.ts',
+    setupNodeEvents(on) {
+      mochawesome(on);
+    }
+  },
+
+  // Secret values: read them with cy.env([...]). They never reach the page under test.
+  env: { PIZZA_USERNAME, PIZZA_PASSWORD, SAUCE_PASSWORD, PETSTORE_API_KEY },
+  // Public values: read them with Cypress.expose(...).
+  expose: { SAUCE_URL, PETSTORE_URL },
+
+  viewportWidth: 1280,
+  viewportHeight: 900,
+  defaultCommandTimeout: 8_000,
+  requestTimeout: 10_000,
+  responseTimeout: 20_000,
+  pageLoadTimeout: 30_000,
+  // One retry on CI absorbs a hiccup of the public practice sites. Locally a failure is shown at once.
+  retries: { runMode: process.env.CI ? 1 : 0, openMode: 0 },
+  screenshotOnRunFailure: true,
+
   reporter: 'cypress-mochawesome-reporter',
   reporterOptions: {
+    reportDir: 'cypress/reports',
+    reportPageTitle: 'Cypress test report',
     charts: true,
-    reportPageTitle: 'Content-test-report',
     embeddedScreenshots: true,
-    inlineAssets: true,
-    saveAllAttempts: false,
-    overwrite: false
-  },
-
-  e2e: {
-    experimentalModifyObstructiveThirdPartyCode: true,
-    chromeWebSecurity: true,
-    experimentalInteractiveRunEvents: true,
-    setupNodeEvents(on) {
-      require('cypress-mochawesome-reporter/plugin')(on);
-      on('task', {
-        parseCsv({ filePath }) {
-          return new Promise((resolve, reject) => {
-            try {
-              const jsonData = xlsx.parse(fs.readFileSync(filePath));
-              resolve(jsonData);
-            } catch (e) {
-              reject(e);
-            }
-          });
-        }
-      })
-    },
-
-    taskTimeout: 120000,
-    specPattern: "cypress/e2e/**/*.{ts,tsx}",
-    env: {
-      saucedemoURL:"https://www.saucedemo.com/",
-      hrmdemoURL: "https://opensource-demo.orangehrmlive.com/",
-      opencartURL: "https://demo.opencart.com/",
-      petstorePOST: "https://petstore.swagger.io/v2/pet",
-      petstoreGET: "https://petstore.swagger.io/v2/pet/"
-    },
-    retries: {
-      runMode: 1,
-      openMode: 1,
-    },
-  },
-
-  defaultCommandTimeout: 90000,
-  viewportWidth: 1440,
-  viewportHeight: 900,
-  requestTimeout: 90000,
-  responseTimeout: 90000,
-  pageLoadTimeout: 200000,
-  waitForAnimations: true,
-  numTestsKeptInMemory: 0,
-  experimentalMemoryManagement: true
+    inlineAssets: true
+  }
 });

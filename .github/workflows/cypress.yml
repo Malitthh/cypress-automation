@@ -1,38 +1,43 @@
-name: Cypress Tests
+name: Cypress tests
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  e2e_tests:
-    timeout-minutes: 60
+  test:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 14
-
-      - name: Install dependencies
-        run: npm i
-
-      - name: Run Cypress tests
-        run: "npm run cy:run --spec 'cypress/e2e/UI/SwagLabsUI/**/*'"
-
-      - name: Upload Cypress screenshots and videos
-        uses: actions/upload-artifact@v4
+          node-version: 24
+          cache: npm
+      - uses: actions/cache@v6
         with:
-          name: cypress-artifacts
-          path: cypress/screenshots
-
-      - name: Upload Cypress test results
-        uses: actions/upload-artifact@v4
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm run quality-gate
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          name: cypress-artifacts
-          path: cypress/videos
+          name: cypress-report
+          path: cypress/reports/
+          retention-days: 14
+
+  # Start this one by hand from the Actions tab to check the Docker image.
+  docker:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t cypress-automation .
+      - run: docker run --rm cypress-automation --browser chrome --spec "cypress/e2e/api/**/*.cy.ts"
